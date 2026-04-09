@@ -2,7 +2,7 @@
 pragma solidity ^0.8.0;
 
 // =============================================
-// 실습 6: assert / revert / require
+// 실습 6: revert / require / assert
 // =============================================
 // 빈칸을 채워서 에러 처리를 구현해보세요!
 //
@@ -18,7 +18,7 @@ pragma solidity ^0.8.0;
 // 5. checkAge(15) → "Must be 18 or older" 에러 확인
 //
 // [assert 테스트]
-// 6. assertTest() → 성공 확인
+// 6. 컴파일러 버전을 변경하며 runAssert, divisionByZero 함수 실행해보기
 // =============================================
 
 contract ErrorExample {
@@ -38,8 +38,12 @@ contract ErrorExample {
         }
     }
 
-    function assertTest() public view {
-        // ❓ 빈칸: balance가 0 이상임을 보장하는 내부 검증 함수를 채워보세요
-        ________(balance >= 0);
+    function runAssert(bool _bool) public pure returns(bool) {
+        assert(_bool);
+        return _bool;
+    }
+
+    function divisionByZero(uint num1, uint num2) public pure returns(uint) {
+        return num1/num2;
     }
 }
